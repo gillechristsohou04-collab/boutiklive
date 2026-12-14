@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BoutikLive - Ma Boutique</title>
+<style>
+body{font-family:Arial,sans-serif;background:#fff7ed;margin:0;padding:15px}
+h1{text-align:center;color:#ff6b00}
+.carte{background:white;padding:15px;border-radius:14px;margin-bottom:15px;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+input{width:100%;padding:12px;margin:5px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+button{width:100%;padding:13px;background:#ff6b00;color:white;border:none;border-radius:10px;font-weight:bold;font-size:16px}
+.ligne{display:flex;justify-content:space-between;background:#fff7ed;padding:11px;border-radius:10px;margin-top:8px}
+.total{font-size:22px;text-align:center;font-weight:bold;color:green}
+</style>
+</head>
+<body>
+<h1>🛍️ BoutikLive</h1>
+<p style="text-align:center">Ta boutique en direct, simple et rapide</p>
+<div class="carte">
+<div class="total">Total des ventes : <span id="total">0</span> FCFA</div>
+<p style="text-align:center">Nombre de produits : <span id="nombre">0</span></p>
+</div>
+<div class="carte">
+<h3>➕ Ajouter un produit</h3>
+<input id="nom" placeholder="Nom du produit, ex : Huile 1L">
+<input id="prix" type="number" placeholder="Prix en FCFA, ex : 2500">
+<button onclick="ajouterProduit()">Ajouter le produit</button>
+</div>
+<div class="carte">
+<h3>📦 Mes produits</h3>
+<div id="liste"></div>
+</div>
+<script>
+let produits = JSON.parse(localStorage.getItem('boutiklive') || '[]');
+function afficher(){
+  let liste = document.getElementById('liste');
+  liste.innerHTML = '';
+  let total = 0;
+  if(produits.length === 0){ liste.innerHTML = '<p>Aucun produit. Ajoute ton premier produit en haut.</p>'; }
+  produits.forEach(function(p){
+    total = total + Number(p.prix);
+    liste.innerHTML += '<div class="ligne"><span>'+p.nom+'</span><b>'+p.prix+' FCFA</b></div>';
+  });
+  document.getElementById('total').innerText = total;
+  document.getElementById('nombre').innerText = produits.length;
+}
+function ajouterProduit(){
+  let nom = document.getElementById('nom').value;
+  let prix = document.getElementById('prix').value;
+  if(nom === '' || prix === ''){ alert('Mets le nom et le prix'); return; }
+  produits.push({nom: nom, prix: prix});
+  localStorage.setItem('boutiklive', JSON.stringify(produits));
+  document.getElementById('nom').value = '';
+  document.getElementById('prix').value = '';
+  afficher();
+  alert('Produit ajouté !');
+}
+afficher();
+</script>
+</body>
+</html>
